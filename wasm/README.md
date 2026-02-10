@@ -1,6 +1,5 @@
 # ASTC Encoder WASM
 
-[![npm version](https://img.shields.io/npm/v/astc-encoder-wasm.svg)](https://www.npmjs.com/package/astc-encoder-wasm)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
 WebAssembly port of the [ARM ASTC Encoder](https://github.com/ARM-software/astc-encoder) for browser-based texture compression and decompression.
@@ -15,16 +14,12 @@ WebAssembly port of the [ARM ASTC Encoder](https://github.com/ARM-software/astc-
 - ✅ **Zero dependencies**
 - ✅ **Works in browser and Node.js**
 
-## Installation
+## Build
+
+Build this module from source using:
 
 ```bash
-npm install astc-encoder-wasm
-```
-
-or
-
-```bash
-yarn add astc-encoder-wasm
+build.bat prod
 ```
 
 ## Quick Start
@@ -32,7 +27,7 @@ yarn add astc-encoder-wasm
 ### Browser (ES Module)
 
 ```typescript
-import createASTCModule from 'astc-encoder-wasm';
+import createASTCModule from './astcenc.js';
 
 const module = await createASTCModule();
 console.log(module.getVersion());
@@ -51,27 +46,6 @@ if (result.success) {
 }
 ```
 
-### Browser (Script Tag)
-
-```html
-<script src="node_modules/astc-encoder-wasm/dist/astcenc.js"></script>
-<script>
-  createASTCModule().then(module => {
-    console.log(module.getVersion());
-  });
-</script>
-```
-
-### Node.js
-
-```javascript
-const createASTCModule = require('astc-encoder-wasm');
-
-(async () => {
-  const module = await createASTCModule();
-  // Use module...
-})();
-```
 
 ## API Reference
 

@@ -95,7 +95,7 @@ set_target_properties(astcenc PROPERTIES
 # Emscripten 会在构建目录生成 .wasm 和 .js 文件
 # 文件会自动输出到 CMAKE_CURRENT_BINARY_DIR (即 build 目录)
 
-# 自动复制构建产物到 dist 目录用于 npm 发布
+# 自动复制构建产物到 dist 目录（兼容示例/本地调试）
 set(DIST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/dist")
 
 # 创建 dist 目录
