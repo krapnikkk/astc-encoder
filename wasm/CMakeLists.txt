@@ -7,7 +7,7 @@ cmake_minimum_required(VERSION 3.15)
 
 project(astcenc-wasm VERSION 1.0.0)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -95,31 +95,6 @@ set_target_properties(astcenc PROPERTIES
 # Emscripten 会在构建目录生成 .wasm 和 .js 文件
 # 文件会自动输出到 CMAKE_CURRENT_BINARY_DIR (即 build 目录)
 
-# 自动复制构建产物到 dist 目录（兼容示例/本地调试）
-set(DIST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/dist")
-
-# 创建 dist 目录
-add_custom_command(TARGET astcenc POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory ${DIST_DIR}
-    COMMENT "Creating dist directory..."
-)
-
-# 复制 .js 文件
-add_custom_command(TARGET astcenc POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy
-        ${CMAKE_CURRENT_BINARY_DIR}/astcenc.js
-        ${DIST_DIR}/astcenc.js
-    COMMENT "Copying astcenc.js to dist..."
-)
-
-# 复制 .wasm 文件
-add_custom_command(TARGET astcenc POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy
-        ${CMAKE_CURRENT_BINARY_DIR}/astcenc.wasm
-        ${DIST_DIR}/astcenc.wasm
-    COMMENT "Copying astcenc.wasm to dist..."
-)
-
 # 打印配置信息
 message(STATUS "========================================")
 message(STATUS "ASTC Encoder WASM Build Configuration")
@@ -129,5 +104,4 @@ message(STATUS "Build Type: ${CMAKE_BUILD_TYPE}")
 message(STATUS "Source Directory: ${CMAKE_CURRENT_SOURCE_DIR}")
 message(STATUS "Binary Directory: ${CMAKE_CURRENT_BINARY_DIR}")
 message(STATUS "Output Directory: ${CMAKE_CURRENT_SOURCE_DIR}/build")
-message(STATUS "Dist Directory: ${DIST_DIR}")
 message(STATUS "========================================")
