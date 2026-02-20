@@ -142,6 +142,19 @@ export interface ASTCModule {
   ): CompressResult;
 
   /**
+   * Compress 3D volume RGBA data to ASTC.
+   * Input layout: z-slices packed in sequence, each slice = width*height*4 bytes.
+   */
+  compressVolume(
+    imageData: Uint8Array | Uint8ClampedArray,
+    width: number,
+    height: number,
+    depth: number,
+    blockSize: BlockSize,
+    quality: QualityPreset
+  ): CompressResult;
+
+  /**
    * Decompress ASTC data to RGBA image
    *
    * @param astcData - Compressed ASTC data (without file header)
@@ -177,6 +190,18 @@ export interface ASTCModule {
     astcData: Uint8Array,
     width: number,
     height: number,
+    blockSize: BlockSize
+  ): DecompressResult;
+
+  /**
+   * Decompress 3D ASTC data to RGBA volume data.
+   * Output layout: z-slices packed in sequence, each slice = width*height*4 bytes.
+   */
+  decompressVolume(
+    astcData: Uint8Array,
+    width: number,
+    height: number,
+    depth: number,
     blockSize: BlockSize
   ): DecompressResult;
 
